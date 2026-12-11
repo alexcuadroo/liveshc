@@ -4,13 +4,13 @@ Plugin para Paper que reúne vidas, muertes, HUD, comandos administrativos, soni
 
 ## Requisitos
 
-- Paper compatible con la API `26.1` (probado al compilar contra Paper API `26.1.2`).
+- Paper compatible con la API `26.1`–`26.4` (compilado contra Paper API `26.4`).
 - Java 25 para ejecutar el servidor. Para compilar desde el código fuente se necesita un **JDK 25**.
 - PlaceholderAPI 2.11.6 o posterior, opcional, solo si se quieren usar sus placeholders.
 
 ## Instalación y actualización
 
-1. Descarga o compila `build/libs/liveshc-1.3.4.jar` y colócalo en `plugins/`.
+1. Descarga o compila `build/libs/liveshc-1.3.7.jar` y colócalo en `plugins/`.
 2. Si usabas HardcoreSounds por separado, apaga el servidor y retira su JAR para evitar tener dos plugins gestionando `/sfx` y el resource pack.
 3. Inicia el servidor. LivesHC crea su carpeta y archivos de configuración al arrancar y al guardar datos.
 4. Configura `plugins/LivesHC/config.yml` y `plugins/LivesHC/sounds.yml`; reinicia o usa `/liveshc reload`.
@@ -94,7 +94,7 @@ El pack se entrega a los jugadores desde LivesHC cuando `resource-pack.enabled` 
 
 El pack también incluye las texturas de corazones de hardcore (`assets/minecraft/textures/gui/sprites/hud/heart/`) copiadas sobre las normales, para que en supervivencia se vean los corazones hardcore **sin activar el modo hardcore de Minecraft**. Esto es importante: activar `hardcore=true` en `server.properties`/`level.dat` haría que el servidor mande a los jugadores a espectador al morir, rompiendo el sistema de vidas. El cambio es puramente visual y depende del resource pack (si el jugador no lo acepta, verá los corazones normales).
 
-Los sonidos se definen en `sounds.yml`; cada `key` debe existir en `resource-pack/source/assets/hardcoresounds/sounds.json`, que a su vez debe apuntar a un archivo `.ogg` en `resource-pack/source/assets/hardcoresounds/sounds/`. Tras añadir o cambiar audios, genera los ZIP compatibles con 26.1–26.3:
+Los sonidos se definen en `sounds.yml`; cada `key` debe existir en `resource-pack/source/assets/hardcoresounds/sounds.json`, que a su vez debe apuntar a un archivo `.ogg` en `resource-pack/source/assets/hardcoresounds/sounds/`. Tras añadir o cambiar audios, genera los ZIP compatibles con 26.1–26.4:
 
 ```powershell
 powershell -File scripts/build-resource-packs.ps1
@@ -122,4 +122,4 @@ En Linux/macOS:
 ./gradlew test build
 ```
 
-El JAR queda en `build/libs/liveshc-1.3.4.jar`. El proyecto incluye pruebas unitarias de `LivesManager` (`./gradlew test`); compilar y pasar las pruebas no sustituye una prueba en un servidor Paper.
+El JAR queda en `build/libs/liveshc-1.3.7.jar`. El proyecto incluye pruebas unitarias de `LivesManager` (`./gradlew test`); compilar y pasar las pruebas no sustituye una prueba en un servidor Paper.

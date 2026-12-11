@@ -33,12 +33,10 @@ public final class PlayerLivesListener implements Listener {
         Player player = event.getEntity();
         LifeChange change = plugin.getLivesManager().recordDeath(player.getUniqueId());
 
-        String deathMessage = event.getDeathMessage();
-        if (deathMessage == null || deathMessage.isBlank()) {
-            var comp = event.deathMessage();
-            if (comp != null) {
-                deathMessage = net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer.plainText().serialize(comp);
-            }
+        String deathMessage = null;
+        var comp = event.deathMessage();
+        if (comp != null) {
+            deathMessage = net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer.plainText().serialize(comp);
         }
         if (deathMessage == null || deathMessage.isBlank()) {
             deathMessage = player.getName() + " murió";

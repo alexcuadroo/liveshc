@@ -59,7 +59,7 @@ foreach ($soundName in $requiredSounds) {
 
 New-Item -ItemType Directory -Force -Path $outputRoot | Out-Null
 
-foreach ($profile in @('26.1', '26.2', '26.3')) {
+foreach ($profile in @('26.1', '26.2', '26.3', '26.4')) {
     $metadataPath = Join-Path $projectRoot "resource-pack/pack-$profile.mcmeta"
     $metadata = Get-Content -Raw -LiteralPath $metadataPath | ConvertFrom-Json
     if ($null -eq $metadata.pack.min_format -or $null -eq $metadata.pack.max_format) {

@@ -6,6 +6,7 @@ import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.OfflinePlayer;
 import org.bukkit.Statistic;
+import org.bukkit.attribute.Attribute;
 import org.bukkit.entity.Player;
 import org.bukkit.scheduler.BukkitTask;
 
@@ -123,13 +124,18 @@ public final class WebSnapshotService {
                 Math.max(0L, player.getStatistic(Statistic.WALK_ONE_CM)), blocksMined(player),
                 Math.max(0L, player.getStatistic(Statistic.MOB_KILLS)),
                 Math.max(0.0, player.getHealth()),
-                Math.max(1.0, player.getMaxHealth()),
+                Math.max(1.0, maxHealth(player)),
                 Math.max(0, player.getFoodLevel()),
                 materialKey(inv.getHelmet()),
                 materialKey(inv.getChestplate()),
                 materialKey(inv.getLeggings()),
                 materialKey(inv.getBoots()),
                 materialKey(inv.getItemInOffHand()));
+    }
+
+    private static double maxHealth(Player player) {
+        var attribute = player.getAttribute(Attribute.MAX_HEALTH);
+        return attribute == null ? 20.0 : attribute.getValue();
     }
 
     private static String materialKey(org.bukkit.inventory.ItemStack item) {

@@ -50,6 +50,7 @@ resource-pack:
       "1": { url: "", sha1: "", uuid: "" }
       "2": { url: "", sha1: "", uuid: "" }
       "3": { url: "", sha1: "", uuid: "" }
+      "4": { url: "", sha1: "", uuid: "" }
 
 general:
   notify-sender: true
